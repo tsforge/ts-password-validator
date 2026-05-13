@@ -11,7 +11,7 @@ import {
 import { classifyStrength } from './strength';
 import { getEntropyDetails, validatePassword } from './validate';
 
-describe('zod input validation — public functions', () => {
+describe('zod input validation - public functions', () => {
   it('validatePassword rejects non-string password', () => {
     expect(() => validatePassword(123 as unknown as string)).toThrow(TypeError);
     expect(() => validatePassword(null as unknown as string)).toThrow(
@@ -97,7 +97,7 @@ describe('zod input validation — public functions', () => {
   });
 });
 
-describe('zod input validation — class constructors', () => {
+describe('zod input validation - class constructors', () => {
   it('CharacterSet rejects empty string', () => {
     expect(() => new CharacterSet('')).toThrow(/CharacterSet chars/);
   });

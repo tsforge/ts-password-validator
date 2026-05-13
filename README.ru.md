@@ -1,5 +1,13 @@
 # ts-password-validator
 
+[![npm version](https://img.shields.io/npm/v/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![npm downloads](https://img.shields.io/npm/dm/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![total downloads](https://img.shields.io/npm/dt/@tsforge7/ts-password-validator.svg?style=flat-square&color=success)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/@tsforge7/ts-password-validator.svg?style=flat-square&label=minzip)](https://bundlephobia.com/package/@tsforge7/ts-password-validator)
+[![types](https://img.shields.io/npm/types/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![license](https://img.shields.io/npm/l/@tsforge7/ts-password-validator.svg?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/tsforge/ts-password-validator/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tsforge/ts-password-validator/actions/workflows/ci.yml)
+
 [English version](./README.md)
 
 Валидатор паролей по энтропии для TypeScript. Подключаемые наборы символов и
@@ -7,7 +15,7 @@
 словарей, без сетевых запросов. Поставка **dual ESM + CJS** с тайпингами и
 **runtime-валидацией входных значений через [Zod](https://zod.dev/)**.
 
-Алгоритм — TypeScript-порт
+Алгоритм - TypeScript-порт
 [wagslane/go-password-validator](https://github.com/wagslane/go-password-validator):
 те же наборы символов, те же штрафы за последовательности и повторы, та же
 формула `log2(base^length)`.
@@ -36,7 +44,7 @@ const result = validatePassword('Ololo_123!');
 // }
 ```
 
-`validatePassword` всегда возвращает полный `IValidationResult` — там и
+`validatePassword` всегда возвращает полный `IValidationResult` - там и
 булево, и энтропия, и метка силы, и готовое сообщение для UI.
 
 ### Свой порог
@@ -55,10 +63,10 @@ import { createPasswordValidator } from '@tsforge7/ts-password-validator';
 
 const validator = createPasswordValidator({ minEntropy: 70 });
 
-validator.check('Ololo_123!'); //    → IValidationResult
-validator.validate('Ololo_123!'); // → boolean
-validator.getEntropy('Ololo_123!'); // → number
-validator.details('Ololo_123!'); //   → IEntropyDetails
+validator.check('Ololo_123!'); //    -> IValidationResult
+validator.validate('Ololo_123!'); // -> boolean
+validator.getEntropy('Ololo_123!'); // -> number
+validator.details('Ololo_123!'); //   -> IEntropyDetails
 ```
 
 ### Только сила пароля
@@ -80,7 +88,7 @@ if (classifyStrength(42) === PASSWORD_STRENGTH.weak) {
 }
 ```
 
-`PASSWORD_STRENGTH` — `as const` объект; его значения ровно те же, что и в
+`PASSWORD_STRENGTH` - `as const` объект; его значения ровно те же, что и в
 `IValidationResult.strength`, а тип `TPasswordStrength` выведен из него.
 
 ### Совместимые низкоуровневые функции
@@ -97,7 +105,7 @@ validatePasswordEntropy('Ololo_123!'); // true
 
 ## Кастомизация
 
-`createPasswordValidator` принимает частичный options-объект — передавай
+`createPasswordValidator` принимает частичный options-объект - передавай
 только то, что хочешь переопределить.
 
 ```ts
@@ -134,7 +142,7 @@ validator.check('Прекрасный_Пароль42');
 | `characterSets`      | Категории символов для расчёта базы                     | `DEFAULT_CHARACTER_SETS`      |
 | `sequences`          | Последовательности для дефолтного пайплайна коллапсеров | `DEFAULT_SEQUENCES`           |
 | `collapsers`         | Полный пайплайн коллапсеров (приоритетнее `sequences`)  | `DEFAULT_COLLAPSERS`          |
-| `strengthThresholds` | Соответствие энтропия → метка силы                      | `DEFAULT_STRENGTH_THRESHOLDS` |
+| `strengthThresholds` | Соответствие энтропия -> метка силы                     | `DEFAULT_STRENGTH_THRESHOLDS` |
 
 ## Runtime-валидация входов
 
@@ -146,19 +154,19 @@ validator.check('Прекрасный_Пароль42');
 
 ```ts
 validatePassword(123 as any);
-// → TypeError: Invalid password: password must be a string (got number).
+// -> TypeError: Invalid password: password must be a string (got number).
 
 validatePassword('x', { minEntropy: -1 });
-// → TypeError: Invalid options: minEntropy: Number must be greater than or equal to 0
+// -> TypeError: Invalid options: minEntropy: Number must be greater than or equal to 0
 
 validatePassword('x', { foo: 'bar' } as any);
-// → TypeError: Invalid options: Unrecognized key(s) in object: 'foo'
+// -> TypeError: Invalid options: Unrecognized key(s) in object: 'foo'
 
 new CharacterSet('');
-// → TypeError: Invalid CharacterSet chars: CharacterSet chars must be a non-empty string
+// -> TypeError: Invalid CharacterSet chars: CharacterSet chars must be a non-empty string
 
 new RepeatCollapser(-1);
-// → TypeError: Invalid maxStreak: maxStreak must be a positive integer
+// -> TypeError: Invalid maxStreak: maxStreak must be a positive integer
 ```
 
 `validatorOptionsSchema` помечен `.strict()`, поэтому опечатка в ключе
@@ -195,12 +203,12 @@ interface IValidationResult {
   message: string;
 }
 
-// PASSWORD_STRENGTH — источник истины, TPasswordStrength выведен из него
+// PASSWORD_STRENGTH - источник истины, TPasswordStrength выведен из него
 const PASSWORD_STRENGTH = {
-  veryWeak: 'very-weak', //   0 – 34 бит
-  weak: 'weak', //  35 – 49 бит
-  fair: 'fair', //  50 – 69 бит
-  strong: 'strong', //  70 – 99 бит
+  veryWeak: 'very-weak', //   0 - 34 бит
+  weak: 'weak', //  35 - 49 бит
+  fair: 'fair', //  50 - 69 бит
+  strong: 'strong', //  70 - 99 бит
   veryStrong: 'very-strong', // 100+ бит
 } as const;
 
@@ -222,30 +230,30 @@ type TPasswordStrength =
 | Replace            | `!@$&*`                                                                                                       | 5      |
 | Separator          | `_-., ` (включая пробел)                                                                                      | 5      |
 | Прочие специальные | `"`, `#`, `%`, `'`, `(`, `)`, `+`, `/`, `:`, `;`, `<`, `=`, `>`, `?`, `[`, `\`, `]`, `^`, `{`, `\|`, `}`, `~` | 22     |
-| Нижний регистр     | `a–z`                                                                                                         | 26     |
-| Верхний регистр    | `A–Z`                                                                                                         | 26     |
-| Цифры              | `0–9`                                                                                                         | 10     |
+| Нижний регистр     | `a-z`                                                                                                         | 26     |
+| Верхний регистр    | `A-Z`                                                                                                         | 26     |
+| Цифры              | `0-9`                                                                                                         | 10     |
 | Unknown (каждый)   | всё остальное (за каждый уникальный символ)                                                                   | +1     |
 
-Максимальная база со всеми шестью категориями — **94**.
+Максимальная база со всеми шестью категориями - **94**.
 
 ### Эффективная длина
 
 Длина уменьшается до подсчёта энтропии, чтобы не переоценивать предсказуемые
 паттерны:
 
-- **Повторы** — три и более одинаковых подряд считаются как два. `aaaa` →
+- **Повторы** - три и более одинаковых подряд считаются как два. `aaaa` ->
   эффективная `aa`.
-- **Последовательности** — три и более подряд идущих символа из известной
+- **Последовательности** - три и более подряд идущих символа из известной
   последовательности считаются как два; проверка регистронезависимая, в обе
   стороны. Дефолтные последовательности: `0123456789`, `qwertyuiop`,
-  `asdfghjkl`, `zxcvbnm`, `abcdefghijklmnopqrstuvwxyz`. Пример: `qwerty` →
-  `qw`, `9876` → `98`.
+  `asdfghjkl`, `zxcvbnm`, `abcdefghijklmnopqrstuvwxyz`. Пример: `qwerty` ->
+  `qw`, `9876` -> `98`.
 
 ### Дефолтный порог
 
 `DEFAULT_MIN_ENTROPY = 50` бит. Авторы исходной Go-библиотеки рекомендуют
-50–70 в зависимости от модели угроз.
+50-70 в зависимости от модели угроз.
 
 ## Публичный API
 
@@ -270,7 +278,7 @@ type TPasswordStrength =
 | `BaseCalculator`            | Размер пула из списка `CharacterSet`                 |
 | `EffectiveLengthCalculator` | Сокращает длину через пайплайн `IPatternCollapser`'s |
 | `CharacterSet`              | Пул символов с `contains` / `size`                   |
-| `RepeatCollapser`           | `aaa…` → `aa`                                        |
+| `RepeatCollapser`           | `aaa…` -> `aa`                                       |
 | `SequenceCollapser`         | Коллапс прямых и обратных последовательностей        |
 
 ### Команды (Zod-схемы + выведенные типы)
@@ -303,7 +311,7 @@ type TPasswordStrength =
 Output-shape интерфейсы (`IValidationResult`, `IEntropyDetails`,
 `IPatternCollapser`) лежат в `src/interfaces/` и начинаются с `I`. Input
 shapes с runtime-схемой лежат в `src/commands/` как namespace'ы.
-Type-aliasы верхнего уровня (например, `TPasswordStrength`) — с префиксом
+Type-aliasы верхнего уровня (например, `TPasswordStrength`) - с префиксом
 `T`.
 
 ## Структура проекта
@@ -348,8 +356,8 @@ src/
     └── validation-result.interface.ts
 ```
 
-Импорты всегда идут через барель папки — `from './constants'`,
-`from './interfaces'`, `from './collapsers'`, `from './commands'` — без
+Импорты всегда идут через барель папки - `from './constants'`,
+`from './interfaces'`, `from './collapsers'`, `from './commands'` - без
 указания конкретного `*.constant.ts` / `*.interface.ts` / `*.command.ts`
 файла снаружи его собственной папки.
 
@@ -360,7 +368,7 @@ npm test          # vitest (86 тестов: логика + валидация �
 npm run typecheck # tsc --noEmit
 npm run lint      # eslint
 npm run format    # prettier --write
-npm run build     # tsup → dist/index.js (ESM) + dist/index.cjs + типы
+npm run build     # tsup -> dist/index.js (ESM) + dist/index.cjs + типы
 ```
 
 Сборка (tsup + esbuild + rollup-plugin-dts) выдаёт плоский `dist/`:
@@ -373,6 +381,21 @@ dist/
 ├── index.d.cts    # CJS-типы
 └── *.map          # sourcemaps
 ```
+
+## Статистика
+
+[![daily](https://img.shields.io/npm/dd/@tsforge7/ts-password-validator?style=for-the-badge&label=день&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![weekly](https://img.shields.io/npm/dw/@tsforge7/ts-password-validator?style=for-the-badge&label=неделя&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![monthly](https://img.shields.io/npm/dm/@tsforge7/ts-password-validator?style=for-the-badge&label=месяц&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![yearly](https://img.shields.io/npm/dy/@tsforge7/ts-password-validator?style=for-the-badge&label=год&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![total](https://img.shields.io/npm/dt/@tsforge7/ts-password-validator?style=for-the-badge&label=всего&color=success)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+
+Интерактивные графики, сравнения и анализ размера бандла:
+
+- 📈 [График загрузок - npm-stat.com](https://npm-stat.com/charts.html?package=@tsforge7/ts-password-validator)
+- 🔄 [Сравнение с другими валидаторами - npmtrends](https://npmtrends.com/@tsforge7/ts-password-validator)
+- 📦 [Анализ бандла - bundlephobia](https://bundlephobia.com/package/@tsforge7/ts-password-validator)
+- 🔒 [Security-аудит - Snyk](https://snyk.io/advisor/npm-package/@tsforge7/ts-password-validator)
 
 ## Лицензия
 

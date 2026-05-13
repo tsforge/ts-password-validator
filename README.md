@@ -1,5 +1,13 @@
 # ts-password-validator
 
+[![npm version](https://img.shields.io/npm/v/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![npm downloads](https://img.shields.io/npm/dm/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![total downloads](https://img.shields.io/npm/dt/@tsforge7/ts-password-validator.svg?style=flat-square&color=success)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/@tsforge7/ts-password-validator.svg?style=flat-square&label=minzip)](https://bundlephobia.com/package/@tsforge7/ts-password-validator)
+[![types](https://img.shields.io/npm/types/@tsforge7/ts-password-validator.svg?style=flat-square)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![license](https://img.shields.io/npm/l/@tsforge7/ts-password-validator.svg?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/tsforge/ts-password-validator/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tsforge/ts-password-validator/actions/workflows/ci.yml)
+
 [Русская версия](./README.ru.md)
 
 Entropy-based password validator for TypeScript. Pluggable character sets and
@@ -9,8 +17,9 @@ validation via [Zod](https://zod.dev/)**.
 
 The algorithm is a TypeScript port of
 [wagslane/go-password-validator](https://github.com/wagslane/go-password-validator)
-— same character pools, same sequence/repeat penalties, same
-`log2(base^length)` formula.
+
+- same character pools, same sequence/repeat penalties, same
+  `log2(base^length)` formula.
 
 ## Install
 
@@ -36,7 +45,7 @@ const result = validatePassword('Ololo_123!');
 // }
 ```
 
-`validatePassword` always returns a full `IValidationResult` — boolean,
+`validatePassword` always returns a full `IValidationResult` - boolean,
 entropy, strength label, and a ready-to-show message.
 
 ### Custom threshold
@@ -55,10 +64,10 @@ import { createPasswordValidator } from '@tsforge7/ts-password-validator';
 
 const validator = createPasswordValidator({ minEntropy: 70 });
 
-validator.check('Ololo_123!'); //    → IValidationResult
-validator.validate('Ololo_123!'); // → boolean
-validator.getEntropy('Ololo_123!'); // → number
-validator.details('Ololo_123!'); //   → IEntropyDetails
+validator.check('Ololo_123!'); //    -> IValidationResult
+validator.validate('Ololo_123!'); // -> boolean
+validator.getEntropy('Ololo_123!'); // -> number
+validator.details('Ololo_123!'); //   -> IEntropyDetails
 ```
 
 ### Strength only
@@ -80,7 +89,7 @@ if (classifyStrength(42) === PASSWORD_STRENGTH.weak) {
 }
 ```
 
-`PASSWORD_STRENGTH` is an `as const` object — its values are exactly the
+`PASSWORD_STRENGTH` is an `as const` object - its values are exactly the
 strings in `IValidationResult.strength`, and `TPasswordStrength` is the
 derived type.
 
@@ -98,7 +107,7 @@ validatePasswordEntropy('Ololo_123!'); // true
 
 ## Customisation
 
-`createPasswordValidator` accepts a partial options bag — pass only what you
+`createPasswordValidator` accepts a partial options bag - pass only what you
 want to override.
 
 ```ts
@@ -146,19 +155,19 @@ calling from JavaScript or with `any`-typed data.
 
 ```ts
 validatePassword(123 as any);
-// → TypeError: Invalid password: password must be a string (got number).
+// -> TypeError: Invalid password: password must be a string (got number).
 
 validatePassword('x', { minEntropy: -1 });
-// → TypeError: Invalid options: minEntropy: Number must be greater than or equal to 0
+// -> TypeError: Invalid options: minEntropy: Number must be greater than or equal to 0
 
 validatePassword('x', { foo: 'bar' } as any);
-// → TypeError: Invalid options: Unrecognized key(s) in object: 'foo'
+// -> TypeError: Invalid options: Unrecognized key(s) in object: 'foo'
 
 new CharacterSet('');
-// → TypeError: Invalid CharacterSet chars: CharacterSet chars must be a non-empty string
+// -> TypeError: Invalid CharacterSet chars: CharacterSet chars must be a non-empty string
 
 new RepeatCollapser(-1);
-// → TypeError: Invalid maxStreak: maxStreak must be a positive integer
+// -> TypeError: Invalid maxStreak: maxStreak must be a positive integer
 ```
 
 The `validatorOptionsSchema` is `.strict()`, so typos in option keys are
@@ -195,12 +204,12 @@ interface IValidationResult {
   message: string;
 }
 
-// PASSWORD_STRENGTH is the source of truth — TPasswordStrength is derived
+// PASSWORD_STRENGTH is the source of truth - TPasswordStrength is derived
 const PASSWORD_STRENGTH = {
-  veryWeak: 'very-weak', //   0 – 34 bits
-  weak: 'weak', //  35 – 49 bits
-  fair: 'fair', //  50 – 69 bits
-  strong: 'strong', //  70 – 99 bits
+  veryWeak: 'very-weak', //   0 - 34 bits
+  weak: 'weak', //  35 - 49 bits
+  fair: 'fair', //  50 - 69 bits
+  strong: 'strong', //  70 - 99 bits
   veryStrong: 'very-strong', // 100+ bits
 } as const;
 
@@ -222,9 +231,9 @@ Sum of the sizes of every character category present in the password, plus
 | Replace        | `!@$&*`                                                                                                       | 5    |
 | Separator      | `_-., ` (incl. space)                                                                                         | 5    |
 | Other special  | `"`, `#`, `%`, `'`, `(`, `)`, `+`, `/`, `:`, `;`, `<`, `=`, `>`, `?`, `[`, `\`, `]`, `^`, `{`, `\|`, `}`, `~` | 22   |
-| Lowercase      | `a–z`                                                                                                         | 26   |
-| Uppercase      | `A–Z`                                                                                                         | 26   |
-| Digits         | `0–9`                                                                                                         | 10   |
+| Lowercase      | `a-z`                                                                                                         | 26   |
+| Uppercase      | `A-Z`                                                                                                         | 26   |
+| Digits         | `0-9`                                                                                                         | 10   |
 | Unknown (each) | anything else (per unique character)                                                                          | +1   |
 
 Maximum base with all six categories is **94**.
@@ -234,16 +243,16 @@ Maximum base with all six categories is **94**.
 The length is reduced before the entropy calculation to avoid overestimating
 predictable patterns:
 
-- **Repeats** — runs of three or more identical characters count as two.
-  `aaaa` → effective `aa`.
-- **Sequences** — three or more consecutive characters from a known sequence
+- **Repeats** - runs of three or more identical characters count as two.
+  `aaaa` -> effective `aa`.
+- **Sequences** - three or more consecutive characters from a known sequence
   count as two, checked case-insensitively in both directions. Default
   sequences: `0123456789`, `qwertyuiop`, `asdfghjkl`, `zxcvbnm`,
-  `abcdefghijklmnopqrstuvwxyz`. Example: `qwerty` → `qw`, `9876` → `98`.
+  `abcdefghijklmnopqrstuvwxyz`. Example: `qwerty` -> `qw`, `9876` -> `98`.
 
 ### Default threshold
 
-`DEFAULT_MIN_ENTROPY = 50` bits. The upstream Go project recommends 50–70
+`DEFAULT_MIN_ENTROPY = 50` bits. The upstream Go project recommends 50-70
 depending on threat model.
 
 ## Public API
@@ -269,7 +278,7 @@ depending on threat model.
 | `BaseCalculator`            | Character-pool size from a list of `CharacterSet`s        |
 | `EffectiveLengthCalculator` | Reduces length through a pipeline of `IPatternCollapser`s |
 | `CharacterSet`              | A character pool with `contains` / `size`                 |
-| `RepeatCollapser`           | `aaa…` → `aa`                                             |
+| `RepeatCollapser`           | `aaa…` -> `aa`                                            |
 | `SequenceCollapser`         | Forward/reverse sequence collapsing                       |
 
 ### Commands (Zod schemas + inferred types)
@@ -347,8 +356,8 @@ src/
     └── validation-result.interface.ts
 ```
 
-Imports across the codebase go through folder barrels — `from './constants'`,
-`from './interfaces'`, `from './collapsers'`, `from './commands'` — never
+Imports across the codebase go through folder barrels - `from './constants'`,
+`from './interfaces'`, `from './collapsers'`, `from './commands'` - never
 through a specific `*.constant.ts` / `*.interface.ts` / `*.command.ts` file
 from outside its folder.
 
@@ -359,7 +368,7 @@ npm test          # vitest (86 tests covering logic + input validation)
 npm run typecheck # tsc --noEmit
 npm run lint      # eslint
 npm run format    # prettier --write
-npm run build     # tsup → dist/index.js (ESM) + dist/index.cjs + types
+npm run build     # tsup -> dist/index.js (ESM) + dist/index.cjs + types
 ```
 
 The build (tsup + esbuild + rollup-plugin-dts) emits a flat `dist/`:
@@ -372,6 +381,21 @@ dist/
 ├── index.d.cts    # CJS types
 └── *.map          # sourcemaps
 ```
+
+## Stats
+
+[![daily](https://img.shields.io/npm/dd/@tsforge7/ts-password-validator?style=for-the-badge&label=day&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![weekly](https://img.shields.io/npm/dw/@tsforge7/ts-password-validator?style=for-the-badge&label=week&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![monthly](https://img.shields.io/npm/dm/@tsforge7/ts-password-validator?style=for-the-badge&label=month&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![yearly](https://img.shields.io/npm/dy/@tsforge7/ts-password-validator?style=for-the-badge&label=year&color=informational)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+[![total](https://img.shields.io/npm/dt/@tsforge7/ts-password-validator?style=for-the-badge&label=total&color=success)](https://www.npmjs.com/package/@tsforge7/ts-password-validator)
+
+For interactive download graphs, package comparisons and bundle-size analysis:
+
+- 📈 [Download chart - npm-stat.com](https://npm-stat.com/charts.html?package=@tsforge7/ts-password-validator)
+- 🔄 [Compare with other validators - npmtrends](https://npmtrends.com/@tsforge7/ts-password-validator)
+- 📦 [Bundle analysis - bundlephobia](https://bundlephobia.com/package/@tsforge7/ts-password-validator)
+- 🔒 [Security advisor - Snyk](https://snyk.io/advisor/npm-package/@tsforge7/ts-password-validator)
 
 ## License
 

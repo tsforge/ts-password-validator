@@ -31,7 +31,7 @@ describe('getPasswordEntropy', () => {
   });
 });
 
-describe('getPasswordEntropy — effective length penalties', () => {
+describe('getPasswordEntropy - effective length penalties', () => {
   it('should reduce effective length for 3+ repeating characters', () => {
     const withRepeat = getPasswordEntropy('aaab');
     const withoutRepeat = getPasswordEntropy('aab');

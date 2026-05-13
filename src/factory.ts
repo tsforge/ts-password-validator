@@ -13,7 +13,7 @@ import { PasswordValidator } from './password-validator';
 
 /**
  * Builds a fully wired `PasswordValidator` from a partial options bag.
- * Every option falls back to the default — pass only what you want to
+ * Every option falls back to the default - pass only what you want to
  * override.
  *
  * - `collapsers` wins over `sequences` if both are provided.
