@@ -15,13 +15,13 @@
 ## Установка
 
 ```bash
-npm install ts-password-validator
+npm install @tsforge7/ts-password-validator
 ```
 
 ## Быстрый старт
 
 ```ts
-import { validatePassword } from 'ts-password-validator';
+import { validatePassword } from '@tsforge7/ts-password-validator';
 
 const result = validatePassword('Ololo_123!');
 // {
@@ -42,7 +42,7 @@ const result = validatePassword('Ololo_123!');
 ### Свой порог
 
 ```ts
-import { validatePassword } from 'ts-password-validator';
+import { validatePassword } from '@tsforge7/ts-password-validator';
 
 validatePassword('Ololo_123!', { minEntropy: 70 });
 // { valid: false, strength: 'fair', message: '... below the required 70 bits ...' }
@@ -51,7 +51,7 @@ validatePassword('Ololo_123!', { minEntropy: 70 });
 ### Переиспользуй валидатор (горячий путь)
 
 ```ts
-import { createPasswordValidator } from 'ts-password-validator';
+import { createPasswordValidator } from '@tsforge7/ts-password-validator';
 
 const validator = createPasswordValidator({ minEntropy: 70 });
 
@@ -68,7 +68,7 @@ import {
   classifyStrength,
   getEntropyDetails,
   PASSWORD_STRENGTH,
-} from 'ts-password-validator';
+} from '@tsforge7/ts-password-validator';
 
 classifyStrength(42); // 'weak'
 getEntropyDetails('xK#9!mLp_2');
@@ -89,7 +89,7 @@ if (classifyStrength(42) === PASSWORD_STRENGTH.weak) {
 import {
   getPasswordEntropy,
   validatePasswordEntropy,
-} from 'ts-password-validator';
+} from '@tsforge7/ts-password-validator';
 
 getPasswordEntropy('Ololo_123!'); // 55.5 (бит)
 validatePasswordEntropy('Ololo_123!'); // true
@@ -107,7 +107,7 @@ import {
   RepeatCollapser,
   SequenceCollapser,
   PASSWORD_STRENGTH,
-} from 'ts-password-validator';
+} from '@tsforge7/ts-password-validator';
 
 const validator = createPasswordValidator({
   minEntropy: 60,
@@ -376,4 +376,4 @@ dist/
 
 ## Лицензия
 
-[MIT](./LICENSE) © 2026 tsforge
+[MIT](./LICENSE) © 2026 tsforge7

@@ -1,7 +1,7 @@
 {
-  "name": "ts-password-validator",
+  "name": "@tsforge7/ts-password-validator",
   "version": "0.1.0",
-  "author": "tsforge",
+  "author": "tsforge7",
   "license": "MIT",
   "description": "Entropy-based password validator with pluggable character sets and pattern collapsers.",
   "type": "module",

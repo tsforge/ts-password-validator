@@ -2,7 +2,9 @@ name: Release
 
 on:
   push:
-    tags: ['v*.*.*']
+    tags:
+      - 'v*.*.*' # v0.1.0
+      - '[0-9]*.*.*' # 0.1.0 (no `v` prefix)
 
 concurrency:
   group: release-${{ github.ref }}
